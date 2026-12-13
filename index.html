@@ -1,6 +1,132 @@
 <! DOCTYPE="html">
 <html>
-    <body>
-        <a>Hello :)</a>
+    <head>
+        <title>CHROMALABS - Software development</title>
+
+        <script src="marked.min.js"></script>
+        <script src="scripts/oil-slick-bg.js"></script>
+
+        <style>
+            .section {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 100px 20px;
+                min-height: 100vh;
+                box-sizing: border-box;
+            }
+
+            .section--hero {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .section--last {
+                padding-bottom: 200px;
+                min-height: 60vh;
+            }
+
+            .panel {
+                --panel-feather: 32px;
+                background: rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                padding: 40px 48px;
+                border-radius: 16px;
+                -webkit-mask-image:
+                    linear-gradient(to right, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent),
+                    linear-gradient(to bottom, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent);
+                -webkit-mask-composite: source-in;
+                mask-image:
+                    linear-gradient(to right, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent),
+                    linear-gradient(to bottom, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent);
+                mask-composite: intersect;
+            }
+
+            .panel h2 {
+                margin-top: 0;
+            }
+
+            .panel p {
+                font-size: 20px;
+                line-height: 1.6;
+            }
+
+            .panel p:last-child {
+                margin-bottom: 0;
+            }
+        </style>
+    </head>
+    <body style="margin: 0 0 0 160px; color: white; font-family: sans-serif;">
+        <script>OilSlick.mount({ scrollSync: true, scrollRange: 20 });</script>
+
+        <div
+            style="
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 160px;
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1;
+            ">
+            <P
+                id="chroma-fill"
+                style="
+                    margin: 0;
+                    font-size: 100px;
+                    writing-mode: vertical-lr;
+                    color: transparent;
+                    background: linear-gradient(
+                        to bottom,
+                        #FF9808 0%,
+                        #FF9808 var(--fill, 0%),
+                        white var(--fill, 0%),
+                        white 100%
+                    );
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                ">
+                    CHROMALABS</P>
+        </div>
+
+        <script>
+            (() => {
+                const fill = document.getElementById("chroma-fill");
+                const update = () => {
+                    const max = document.documentElement.scrollHeight - window.innerHeight;
+                    const frac = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                    fill.style.setProperty("--fill", `${frac * 100}%`);
+                };
+                window.addEventListener("scroll", update, { passive: true });
+                window.addEventListener("resize", update, { passive: true });
+                update();
+            })();
+        </script>
+
+        <section class="section section--hero">
+            <h2 class="panel" style="font-size: 72px; text-align: center;">Software <span style="color: #FF9808;">Engineer</span>, <span style="color: #FF9808;">consultant</span>.<br>I help you create <span style="color: #FF9808;">products</span>.</h2>
+        </section>
+
+        <section class="section">
+            <div class="panel">
+                <h2 style="font-size: 48px;">About</h2>
+                <p>
+                    I'm a C++ systems engineer with 15 years experience of shipping real products.
+                </p>
+            </div>
+        </section>
+
+        <section class="section section--last">
+            <div class="panel">
+                <h2 style="font-size: 48px;">Contact</h2>
+                <p>
+                    Placeholder — contact details / links go here.
+                </p>
+            </div>
+        </section>
     </body>
 </html>

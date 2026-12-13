@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Mockup 1 - Text Panel Over Video</title>
+
+        <style>
+            * { box-sizing: border-box; }
+
+            body {
+                margin: 0 0 0 160px;
+                color: white;
+                font-family: sans-serif;
+                background: #787878;
+            }
+
+            .section {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 100px 20px;
+                min-height: 100vh;
+                box-sizing: border-box;
+            }
+
+            .section--hero {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+            }
+
+            .section--last {
+                padding-bottom: 200px;
+            }
+
+            .video-bg {
+                position: relative;
+                overflow: hidden;
+                isolation: isolate;
+                width: 100vw;
+                margin-left: -160px;
+                min-height: 100vh;
+            }
+
+            .video-bg--short {
+                min-height: 60vh;
+            }
+
+            .video-bg__video {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: -2;
+            }
+
+            .video-bg__overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(40, 40, 40, 0.55);
+                z-index: -1;
+            }
+
+            .panel {
+                --panel-feather: 32px;
+                background: rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                padding: 40px 48px;
+                border-radius: 16px;
+                max-width: 560px;
+                -webkit-mask-image:
+                    linear-gradient(to right, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent),
+                    linear-gradient(to bottom, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent);
+                -webkit-mask-composite: source-in;
+                mask-image:
+                    linear-gradient(to right, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent),
+                    linear-gradient(to bottom, transparent, black var(--panel-feather), black calc(100% - var(--panel-feather)), transparent);
+                mask-composite: intersect;
+            }
+
+            .panel--right {
+                margin-left: auto;
+            }
+
+            .panel h2 {
+                margin-top: 0;
+                font-size: 40px;
+            }
+
+            .panel p {
+                font-size: 18px;
+                line-height: 1.6;
+            }
+
+            .panel p:last-child {
+                margin-bottom: 0;
+            }
+
+            .label {
+                position: fixed;
+                top: 16px;
+                left: 176px;
+                background: rgba(0, 0, 0, 0.6);
+                padding: 6px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+                z-index: 10;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="label">Mockup 1: Text panel over dimmed video</div>
+
+        <div class="video-bg">
+            <video class="video-bg__video" src="assets/helical.mp4" autoplay loop muted playsinline></video>
+            <div class="video-bg__overlay"></div>
+            <section class="section section--hero">
+                <div class="panel">
+                    <h2>Helical Gears</h2>
+                    <p>
+                        Generate accurate helical gears with full control over module, teeth count,
+                        helix angle and backlash — live preview updates as you tune the numbers.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <div class="video-bg">
+            <video class="video-bg__video" src="assets/elliptical.mp4" autoplay loop muted playsinline></video>
+            <div class="video-bg__overlay"></div>
+            <section class="section">
+                <div class="panel panel--right">
+                    <h2>Elliptical Gears</h2>
+                    <p>
+                        Design non-circular gear pairs for variable-speed mechanisms, with the same
+                        parametric workflow as standard spur and helical gears.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <div class="video-bg video-bg--short">
+            <video class="video-bg__video" src="assets/pulley.mp4" autoplay loop muted playsinline></video>
+            <div class="video-bg__overlay"></div>
+            <section class="section section--last">
+                <div class="panel">
+                    <h2>Pulleys</h2>
+                    <p>
+                        Build timing and V-belt pulleys that match your gear ratios exactly, generated
+                        from the same core toolset.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>
