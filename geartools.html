@@ -1,81 +1,175 @@
-<! DOCTYPE="html">
-<html>
-    <head>
-        <title>CHROMALABS - Gear Tools Plugin</title>
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GearTools for Autodesk Fusion | Chromalabs</title>
+    <meta name="description" content="Design gears, planetary gear sets and timing pulleys in Autodesk Fusion on Windows and macOS. Watch GearTools demos, compare editions and request pricing.">
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/geartools.css">
+    <script src="scripts/chroma-fill.js" defer></script>
+    <script src="scripts/geartools.js" defer></script>
+    <script src="scripts/gearset.js" defer></script>
+</head>
+<body id="top">
+    <header class="sidebar">
+        <a id="chroma-fill" class="sidebar__name" href="index.html">CHROMALABS</a>
+    </header>
+    <main>
+        <section class="hero bg-grid">
+            <span class="corner-mark corner-mark--tl" aria-hidden="true"></span>
+            <span class="corner-mark corner-mark--br" aria-hidden="true"></span>
+            <nav aria-label="GearTools">
+                <a href="#features">Demos</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#editions">Editions &amp; pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="intro">
+                <div>
+                    <div class="tag">Autodesk Fusion add-in</div>
+                    <h1>GearTools</h1>
+                    <p>Design gears, planetary gear sets and timing pulleys inside Fusion. Preview each change before adding the model to your assembly.</p>
+                    <div class="actions">
+                        <a class="button" href="#editions">Compare editions ↓</a>
+                        <a href="#features">Watch demos ↓</a>
+                    </div>
+                    <small>Windows &amp; macOS</small>
+                </div>
+                <div class="viewer">
+                    <img src="assets/geartools/gearset.webp" alt="Herringbone planetary assembly with three planet gears and a central sun gear">
+                    <canvas hidden tabindex="0" aria-label="3D gear set. Drag or use arrow keys to rotate."></canvas>
+                    <div class="controls" hidden>
+                        <span>Drag to rotate</span>
+                        <button type="button" id="spin">Pause</button>
+                        <button type="button" id="explode">Explode</button>
+                        <button type="button" id="reset">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <script src="marked.min.js"></script>
+        <section class="feature" id="features">
+            <div>
+                <div class="tag">01 / Gears</div>
+                <h2>Helical gears</h2>
+                <p>Build an external gear or an internal ring. Set the helix angle to zero for a spur gear, choose a left or right helix, or switch to herringbone teeth.</p>
+                <details>
+                    <summary>Gear specifications</summary>
+                    <ul>
+                        <li>Metric module, tooth count, gear height and pressure angle</li>
+                        <li>Helix angle, hand and herringbone option</li>
+                        <li>Radial thickness for the bore or ring wall</li>
+                        <li>Adjustable backlash and edge chamfer</li>
+                    </ul>
+                </details>
+            </div>
+            <video src="assets/helical.mp4" poster="assets/helical-preview.jpg" aria-label="Previewing helical gear settings in Fusion" muted loop playsinline preload="none"></video>
+        </section>
 
-        <style>
-            .section {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 100px 20px;
-                min-height: 100vh;
-                box-sizing: border-box;
-            }
+        <section class="feature">
+            <div>
+                <div class="tag">02 / Assemblies</div>
+                <h2>Planetary gear sets</h2>
+                <p>Generate the sun, planets and ring in one operation. Change the tooth counts to see the required ring size and reduction ratio before you commit.</p>
+                <details>
+                    <summary>Planetary specifications</summary>
+                    <ul>
+                        <li>2–24 evenly spaced planets</li>
+                        <li>Shared module, pressure angle and helix angle</li>
+                        <li>Independent sun, planet and ring thicknesses</li>
+                        <li>Herringbone teeth, backlash and edge chamfer</li>
+                        <li>Ratio calculated for a fixed ring, sun input and carrier output</li>
+                    </ul>
+                </details>
+            </div>
+            <video src="assets/elliptical.mp4" poster="assets/geartools/elliptical.jpg" aria-label="Generating a planetary gear set in Fusion" muted loop playsinline preload="none"></video>
+        </section>
 
-            .section--hero {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                min-height: 100vh;
-            }
+        <section class="feature">
+            <div>
+                <div class="tag">03 / Belt drives</div>
+                <h2>Timing pulleys</h2>
+                <p>Start with a GT2 or T-series profile, or reuse a saved custom profile. Adjust groove clearance for a printed part and add a hub or flanges as needed.</p>
+                <details>
+                    <summary>Pulley specifications</summary>
+                    <ul>
+                        <li>GT2 with 2 mm or 3 mm pitch, T2.5, T5 and T10</li>
+                        <li>Custom curvilinear and trapezoidal profiles with a live 2D preview</li>
+                        <li>Tooth count, face width, groove clearance and bore diameter</li>
+                        <li>Flange thickness and height, hub diameter and length</li>
+                    </ul>
+                </details>
+            </div>
+            <video src="assets/pulley.mp4" poster="assets/geartools/pulley.jpg" aria-label="Choosing a timing belt profile and adjusting a pulley in Fusion" muted loop playsinline preload="none"></video>
+        </section>
 
-            .video-bg {
-                position: relative;
-                overflow: hidden;
-                isolation: isolate;
-                width: 100vw;
-                margin-left: -160px;
-                min-height: 100vh;
-            }
-
-            .video-bg--short {
-                min-height: 60vh;
-            }
-
-            .video-bg__video {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                z-index: -2;
-            }
-
-            .video-bg__overlay {
-                position: absolute;
-                inset: 0;
-                background: rgba(60, 60, 60, 0.7);
-                z-index: -1;
-            }
-
-            .section--last {
-                padding-bottom: 200px;
-            }
-
-        </style>
-    </head>
-    <body style="margin: 0 0 0 160px; color: white; font-family: sans-serif; background: #787878;">
-        <div class="video-bg">
-            <video class="video-bg__video" src="assets/helical.mp4" autoplay loop muted playsinline></video>
-            <!--<div class="video-bg__overlay"></div>-->
-            <section class="section section--hero">
+        <div class="content">
+            <section id="gallery">
+                <div class="tag">Gallery</div>
+                <h2>Made with GearTools</h2>
+                <div class="examples">
+                    <figure><a href="assets/geartools/herringbone-gear.jpg"><img loading="lazy" src="assets/geartools/herringbone-gear.jpg" alt="Enlarge the gear with opposing helices"></a><figcaption>Herringbone gear</figcaption></figure>
+                    <figure><a href="assets/geartools/four-planets.jpg"><img loading="lazy" src="assets/geartools/four-planets.jpg" alt="Enlarge the assembly with four planet gears"></a><figcaption>Four-planet assembly</figcaption></figure>
+                    <figure><a href="assets/geartools/timing.jpg"><img loading="lazy" src="assets/geartools/timing.jpg" alt="Enlarge the toothed pulley with a central bore"></a><figcaption>40-tooth timing pulley</figcaption></figure>
+                </div>
             </section>
-        </div>
-
-        <div class="video-bg">
-            <video class="video-bg__video" src="assets/elliptical.mp4" autoplay loop muted playsinline></video>
-            <!--<div class="video-bg__overlay"></div>-->
-            <section class="section">
+            <section id="editions">
+                <div class="tag">Editions &amp; pricing</div>
+                <h2>Choose your tools</h2>
+                <p>Get all three commands together or choose a single tool. Select an edition to email me for pricing, licence terms and ordering details.</p>
+                <div class="edition">
+                    <div><h3>GearTools Complete</h3>All three commands in one add-in</div>
+                    <a class="button" href="mailto:oli@chromalabs.co.uk?subject=GearTools%20Complete%20%E2%80%93%20pricing%20and%20licensing">Request pricing ↗</a>
+                </div>
+                <div class="edition">
+                    <div><h3>GearTools Gear</h3>Spur, helical, herringbone and ring gears</div>
+                    <a href="mailto:oli@chromalabs.co.uk?subject=GearTools%20Gear%20%E2%80%93%20pricing%20and%20licensing">Ask about Gear ↗</a>
+                </div>
+                <div class="edition">
+                    <div><h3>GearTools Planetary</h3>Sun, planets and ring in a single assembly</div>
+                    <a href="mailto:oli@chromalabs.co.uk?subject=GearTools%20Planetary%20%E2%80%93%20pricing%20and%20licensing">Ask about Planetary ↗</a>
+                </div>
+                <div class="edition">
+                    <div><h3>GearTools Pulley</h3>Timing pulleys with standard and custom profiles</div>
+                    <a href="mailto:oli@chromalabs.co.uk?subject=GearTools%20Pulley%20%E2%80%93%20pricing%20and%20licensing">Ask about Pulley ↗</a>
+                </div>
             </section>
-        </div>
-
-        <div class="video-bg video-bg--short">
-            <video class="video-bg__video" src="assets/pulley.mp4" autoplay loop muted playsinline></video>
-            <!--<div class="video-bg__overlay"></div>-->
-            <section class="section section--last">
+            <section id="faq">
+                <div class="tag">Compatibility &amp; support</div>
+                <h2>Frequently asked questions</h2>
+                <details>
+                    <summary>Will GearTools work with my setup?</summary>
+                    <p>GearTools runs inside the Autodesk Fusion desktop application on Windows and macOS. To check a specific version, send me your Fusion build number and operating system before ordering.</p>
+                </details>
+                <details>
+                    <summary>How do I install it and find the commands?</summary>
+                    <p>Close Fusion, run the installer for your edition and reopen Fusion. Open a design and go to <strong>Design → Solid → Create</strong>. Look for Helical Gear, Planetary Gear Set or Timing Pulley.</p>
+                </details>
+                <details>
+                    <summary>What does a licence cover?</summary>
+                    <p>Choose an edition above and tell me how many people will use it. I'll confirm the cost, licence terms and which updates are included before you order.</p>
+                </details>
+                <details>
+                    <summary>Will an update remove my pulley profiles?</summary>
+                    <p>No. GearTools stores custom profiles separately from the add-in on your computer. See the <a href="geartools-privacy.html">privacy policy</a> for the file location.</p>
+                </details>
+                <details>
+                    <summary>How do I get support?</summary>
+                    <p>Email <a href="mailto:oli@chromalabs.co.uk?subject=GearTools%20support">oli@chromalabs.co.uk</a> with your edition, operating system, Fusion version and the steps that led to the problem.</p>
+                </details>
             </section>
+            <section class="contact">
+                <h2>Get GearTools</h2>
+                <p>Tell me what you're designing and I'll help you choose an edition.</p>
+                <a class="button" href="mailto:oli@chromalabs.co.uk?subject=GearTools%20purchase%20enquiry">Enquire by email ↗</a>
+            </section>
+            <footer>
+                <a href="index.html">← Chromalabs</a>
+                <a href="geartools-privacy.html">GearTools privacy policy</a>
+                <a href="#top">Back to top ↑</a>
+            </footer>
         </div>
-    </body>
+    </main>
+</body>
 </html>

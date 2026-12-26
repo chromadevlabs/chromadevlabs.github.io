@@ -1,0 +1,71 @@
+:root {
+    --accent: #FF9808;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 0 0 160px;
+    color: white;
+    font-family: sans-serif;
+    background: #111;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 160px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.sidebar__name {
+    display: block;
+    margin: 0;
+    font-size: 100px;
+    writing-mode: vertical-lr;
+    text-decoration: none;
+    color: transparent;
+    background: linear-gradient(
+        to bottom,
+        var(--accent) 0%,
+        var(--accent) var(--fill, 0%),
+        white var(--fill, 0%),
+        white 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.corner-mark {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.corner-mark--tl {
+    top: 24px;
+    left: 24px;
+    border-width: 1px 0 0 1px;
+}
+
+.corner-mark--br {
+    bottom: 24px;
+    right: 24px;
+    border-width: 0 1px 1px 0;
+}
+
+.bg-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
