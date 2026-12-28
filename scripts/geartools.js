@@ -1,5 +1,3 @@
-ChromaFill.mount();
-
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const videos = document.querySelectorAll('.feature video');
 const visible = new Set();

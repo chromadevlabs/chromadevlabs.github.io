@@ -1,120 +1,49 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chromalabs | C++ software development and consulting</title>
-    <meta name="description" content="Independent C++ development and consulting for cross-platform apps, embedded systems, real-time software and legacy code. Explore GearTools for Autodesk Fusion.">
-    <link rel="stylesheet" href="styles/theme.css">
-    <link rel="stylesheet" href="styles/home.css?v=5">
-    <script src="scripts/oil-slick-bg.js"></script>
-    <script src="scripts/chroma-fill.js" defer></script>
-    <script src="scripts/home.js?v=4" defer></script>
-</head>
-<body id="top">
-    <script>OilSlick.mount({ scrollSync: true, scrollRange: 20 });</script>
-    <div class="grid-overlay bg-grid" aria-hidden="true">
-        <span class="corner-mark corner-mark--tl"></span>
-        <span class="corner-mark corner-mark--br"></span>
-    </div>
-    <header>
-        <div class="sidebar">
-            <a id="chroma-fill" class="sidebar__name" href="#top">CHROMALABS</a>
-        </div>
-        <nav aria-label="Main">
-            <a href="#work">Expertise</a>
-            <a href="#products">GearTools</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact <span aria-hidden="true">↘</span></a>
-        </nav>
-    </header>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Chromalabs | C++ software development and consulting</title>
+        <meta name="description" content="Independent C++ development and consulting for cross-platform apps, embedded systems, real-time software and legacy code.">
 
-    <main>
-        <section class="hero">
-            <div>
-                <h1>C++ engineering for<br> <em>apps &amp; devices.</em></h1>
-                <p>I’m Oli, an independent C++ engineer with 15 years of experience. I build cross-platform apps, write firmware and help teams maintain and modernise existing software.</p>
-                <div class="actions">
-                    <a class="button" href="#contact">Discuss a project <span aria-hidden="true">↘</span></a>
-                    <a href="#work">Explore my expertise <span aria-hidden="true">↓</span></a>
-                </div>
-            </div>
-        </section>
+        <link rel="stylesheet" href="styles/theme.css">
+    </head>
+    <body class="page" id="top">
+        <header class="sidebar">
+            <a class="sidebar__name" href="#top">CHROMALABS</a>
+        </header>
 
-        <div class="content">
-            <section id="work">
-                <h2>What I specialise in</h2>
-                <ul class="specialisms">
-                    <li>
-                        <h3>Cross-platform apps</h3>
-                        <p>App development, porting and support for Windows, macOS, Linux, iOS and Android.</p>
-                    </li>
-                    <li>
-                        <h3>Embedded &amp; bare-metal systems</h3>
-                        <p>C and C++ firmware, hardware interfaces and device integration.</p>
-                    </li>
-                    <li>
-                        <h3>Modern &amp; legacy C++</h3>
-                        <p>Feature development, maintenance and gradual upgrades for existing C++ codebases.</p>
-                    </li>
-                    <li>
-                        <h3>Real-time programming</h3>
-                        <p>Lock-free programming, multithreading and manual memory management for time-critical software.</p>
-                    </li>
-                    <li>
-                        <h3>Graphics &amp; rendering</h3>
-                        <p>Interactive 3D rendering with OpenGL and Metal, plus tools for preparing models and textures.</p>
-                    </li>
-                    <li>
-                        <h3>Native Windows development</h3>
-                        <p>Native desktop apps and system integration using the Windows API (Win32).</p>
-                    </li>
-                    <li>
-                        <h3>Legacy systems emulation</h3>
-                        <p>Binary analysis, CPU emulation and API compatibility for legacy software.</p>
-                    </li>
-                    <li>
-                        <h3>Build tools &amp; automation</h3>
-                        <p>Cross-platform builds with CMake and Python scripts to automate development tasks.</p>
-                    </li>
+        <main>
+            <section class="hero">
+                <h1>Hey, I'm Oli.</h1>
+                <p>Chromalabs is my little slice of the internet. I'm a software engineer and product maker, and I've been helping people make things for 15 years!</p>
+
+                <h2>My skills</h2>
+                <ul class="compact">
+                    <li>15 years’ experience with C/C++</li>
+                    <li>Real-time programming</li>
+                    <li>Low-level Windows internals and APIs</li>
+                    <li>CMake – upgrading legacy projects and maintaining modern ones</li>
+                    <li>Git repository management</li>
+                    <li><a href="https://juce.com">JUCE</a> (I used to work there!)</li>
+                    <li><a href="https://www.qt.io">Qt</a> (Unfortunately, I haven't worked there… YET!)</li>
+                    <li>Performance optimisation (SIMD, multithreading, memory management, etc.)</li>
+                </ul>
+
+                <h2>Things I helped build</h2>
+                <h3>Ed Sheeran’s live looping system</h3>
+                <p>A multi-device, multitrack looping platform consisting of a custom looping engine (which runs on a server) and a control interface based on ARM and Atmel hardware. The system supports 12 simultaneous controllers.</p>
+                <p><strong>Nerd specs:</strong> Real-time audio and networking in C++, a custom Linux OS, a custom software stack for the Atmel MCU, a UDP-based network protocol, custom memory allocation and integration with Ableton Live.</p>
+
+                <h2>Products I've made (and sell)</h2>
+                <p>I'm a keen mechanical engineering hobbyist. <a href="/geartools.html">GearTools</a> is a suite of plugins that lets me generate any kind of gear or pulley I need. If you use Fusion 360, you might find them useful too!</p>
+
+                <h2>Things I'm working on</h2>
+                <ul>
+                    <li>A 3D adventure game in which you play as a traveller who stumbles upon a lost spaceship called <em>The Last Ascension</em>. You must solve puzzles to work out where everyone went.</li>
+                    <li>A Windows 98 translation layer for games on macOS. (I just really want to play LEGO Rock Raiders on my laptop!)</li>
                 </ul>
             </section>
-
-            <section id="products" class="product">
-                <div>
-                    <h2>GearTools</h2>
-                    <p>Generate gears, planetary gear sets and timing pulleys in Autodesk Fusion. Adjust the dimensions and preview the result directly in your design.</p>
-                    <p class="platforms">Windows &amp; macOS</p>
-                    <a class="button" href="geartools.html">Explore GearTools <span aria-hidden="true">→</span></a>
-                </div>
-                <video controls muted playsinline loop preload="none" poster="assets/helical-preview.jpg"
-                    aria-label="GearTools demo showing how the gear preview changes as you adjust its dimensions in Fusion"
-                    src="assets/helical.mp4"></video>
-            </section>
-
-            <section id="about">
-                <h2>Behind Chromalabs</h2>
-                <p>I started Chromalabs to develop my own software and work directly with other product teams. I particularly enjoy the point where software meets a physical task, from controlling a device to designing a part that needs to fit.</p>
-                <p>When you hire me, you work directly with the person who reads your code, talks through the trade-offs and implements the changes.</p>
-            </section>
-
-            <section id="contact">
-                <h2>What are you <em>building?</em></h2>
-                <p>Tell me what you're working on, where you're stuck and when you need help. A few lines are enough to start.</p>
-                <div class="contact-links">
-                    <a class="email" href="mailto:oli@chromalabs.co.uk?subject=Project%20enquiry">oli@chromalabs.co.uk <span aria-hidden="true">↗</span></a>
-                    <button id="copy" type="button" hidden>Copy email</button>
-                    <a href="https://github.com/chromadevlabs">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-                <span id="status" role="status"></span>
-            </section>
-            <footer>
-                <a href="#top">Back to top ↑</a>
-                <a href="geartools.html">GearTools</a>
-                <a href="mailto:oli@chromalabs.co.uk?subject=GearTools%20support">Product support</a>
-                <a href="geartools-privacy.html">GearTools privacy policy</a>
-            </footer>
-        </div>
-    </main>
-</body>
+        </main>
+    </body>
 </html>
